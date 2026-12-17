@@ -1,0 +1,37 @@
+== Conflict-sensitive belief aggregation: case study ==
+
+d_fit compatible(lee) @e0: b=0.720 Delta=0.0720 R=0.150 chi=0.000 minz=1.000 -> graded_only [support,joint]
+d_fit compatible(smith) @e0: b=0.910 Delta=0.0480 R=0.100 chi=0.000 minz=1.000 -> accepted []
+d_slot available(partner_slot) @e0: b=0.820 Delta=0.1920 R=0.400 chi=0.000 minz=1.000 -> deferred [disagreement,range]
+
+-- selector before evidence repair --
+selected: bottom (escalation)
+  local_visit: excluded(reliability), score 61.50
+  teleconsultation: excluded(cog([available(partner_slot)])), score 95.25
+  partner_visit: excluded(cog([available(partner_slot)])), score 75.40
+d_slot available(partner_slot) @e1: b=0.928 Delta=0.0144 R=0.030 chi=0.000 minz=1.000 -> accepted []
+
+-- selector after evidence repair --
+selected: teleconsultation (score 95.25)
+  local_visit: excluded(reliability), score 61.50
+  teleconsultation: admitted, score 95.25
+  partner_visit: excluded(reliability), score 75.40
+
+-- joint issue d_fit,slot: mu(A&B)=0.7558 vs mu(A)*mu(B)=0.7462 --
+-- logarithmic comparator on e0 slot packet: 0.9216 --
+
+-- counterfactual: no teleconsultation consent -> bottom([row(local_visit,excluded(reliability),61.5),row(teleconsultation,excluded(hard),95.25),row(partner_visit,excluded(reliability),75.4)])
+-- counterfactual: theta_A = 0.75 -> selected(teleconsultation,95.25,[row(local_visit,excluded(reliability),61.5),row(teleconsultation,admitted,95.25),row(partner_visit,admitted,75.4)])
+-- revision against newest packets: dropped [] --
+-- Beta(22,3): rho=0.8800, after success 0.8846, after failure 0.8462 --
+
+== Decision certificate (evidence trail) ==
+accepted ledger:
+  d_slot available(partner_slot) @e1
+  d_fit compatible(smith) @e0
+graded records (all epochs):
+  d_slot available(partner_slot) @e1 b=0.9280 Delta=0.0144 R=0.030 chi=0.000 sources=[s1,s2] weights=[s1-0.6,s2-0.4]
+  d_slot available(partner_slot) @e0 b=0.8200 Delta=0.1920 R=0.400 chi=0.000 sources=[s1,s2] weights=[s1-0.6,s2-0.4]
+  d_fit compatible(smith) @e0 b=0.9100 Delta=0.0480 R=0.100 chi=0.000 sources=[s1,s2] weights=[s1-0.6,s2-0.4]
+  d_fit compatible(lee) @e0 b=0.7200 Delta=0.0720 R=0.150 chi=0.000 sources=[s1,s2] weights=[s1-0.6,s2-0.4]
+pending proposals: []

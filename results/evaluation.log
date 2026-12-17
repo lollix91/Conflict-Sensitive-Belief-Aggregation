@@ -1,0 +1,44 @@
+== Randomized verification of the formal properties (seed 2026) ==
+Prop 1  coherence, convex envelope, unanimity             2000/2000
+Prop 2  projection/marginalization compatibility          2000/2000
+Prop 3  Delta(not phi)=Delta(phi), Delta<=1/2, R<=1       2000/2000
+Prop 3  two-source identity Delta=2L(1-L)|b1-b2|          2000/2000
+Prop 4  Delta <= TV dispersion                            2000/2000
+Thm 1   conditioning-order identity (effective weights)   2000/2000
+Thm 1   source-first differs from pool-first              witnesses in 1177/2000 trials
+Thm 2   bounded sensitivity of b, Delta, R                2000/2000
+Prop 5  duplicate-origin resistance                       2000/2000
+Prop 6  epistemic-state invariance                        2000/2000
+Prop 7  single-source reduction                           2000/2000
+Thm 3   ledger consistency under guarded acceptance       2000/2000
+Prop 8  non-interference of deferral, fresh re-evaluation 2000/2000
+Def 3/7 undefined pool blocks acceptance                  2000/2000
+Prop 9  fixed-state threshold monotonicity                2000/2000
+Prop 10 log pool externally Bayesian                      2000/2000
+Prop 10 linear pool does not commute with Bayes           witnesses in 1586/2000 trials
+Prop 11 selector soundness (maximizer or bottom)          2000/2000
+Revision keeps ledger consistent with the core            2000/2000
+
+Paper examples:
+  unanimity: linear pool mu(E)=0.9500, logarithmic mu(E)=0.8946 (paper: 0.95 / ~0.895)
+  conditioning order: source-first 0.5000, pool-first 0.9000 (paper: 0.5 / 0.9)
+
+Guard effect on 10000 random (packet, event) pairs, default policy, random_core:
+  support >= theta_M (threshold-only would accept) : 2125
+  accepted by the full guard                       : 333
+  blocked despite sufficient support               : 1792 (84.3%)
+    by disagreement Delta : 332
+    by range R            : 287 (R alone: 22)
+    by core leakage chi   : 1705
+    by core floor zeta    : 1020
+
+Guard effect on 10000 random (packet, event) pairs, default policy, full_core:
+  support >= theta_M (threshold-only would accept) : 1372
+  accepted by the full guard                       : 1006
+  blocked despite sufficient support               : 366 (26.7%)
+    by disagreement Delta : 339
+    by range R            : 267 (R alone: 27)
+    by core leakage chi   : 0
+    by core floor zeta    : 0
+
+All checks passed.
